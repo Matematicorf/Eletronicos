@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { createClient } from '@supabase/supabase-js';
+import { WhatsAppFloatingComponent } from '../whatsapp-floating/whatsapp-floating.component';
 
 // 1. CREDENCIAIS E INICIALIZAÇÃO DO SUPABASE
 const supabaseUrl = 'https://wjbeukjncvxletodzbsa.supabase.co';
@@ -11,11 +12,13 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, WhatsAppFloatingComponent],
   templateUrl: './hcomponent.html',
   styleUrls: ['./hcomponent.css']
 })
 export class HeaderComponent {
+  // Troque pelo número real no formato DDI + DDD + número (ex.: '5513999999999')
+  whatsappPhone = '5513999999999';
 
   dadosLogin = {
     email: '',
@@ -24,7 +27,7 @@ export class HeaderComponent {
 
   constructor(private router: Router) {}
 
- async fazerLogin() {
+  async fazerLogin() {
     console.log('Botão ENTRA clicado!'); // <--- Testa se o botão está funcionando
 
     if (!this.dadosLogin.email || !this.dadosLogin.senha) {
@@ -68,4 +71,5 @@ export class HeaderComponent {
       console.error('Erro crítico no bloco try/catch:', err);
       alert('Erro inesperado ao tentar fazer login.');
     }
-  }}
+  }
+}
