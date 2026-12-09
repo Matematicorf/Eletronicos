@@ -17,6 +17,7 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+<<<<<<< HEAD
 .whatsapp-fab:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
@@ -27,3 +28,5 @@
   width: 28px;
   height: 28px;
 }
+=======
+>>>>>>> 2ff960121c7439e1e9b7edd90a5d3c7896a82ec1
