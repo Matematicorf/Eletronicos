@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
   styleUrl: './whatsapp-floating.component.css'
 })
 export class WhatsAppFloatingComponent {
-  @Input() phoneE164 = '5513999999999';
+  @Input() phoneE164 = '5513991861016';
   @Input() contextoExtra?: string;
 
   constructor(private router: Router) {}
